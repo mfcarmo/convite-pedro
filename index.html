@@ -566,8 +566,9 @@
   <h2 class="section-title" style="color:var(--mario-yellow);">📲 Partilha este convite</h2>
   <p>Ajuda a espalhar a festa! Partilha com os teus amigos 🍄</p>
   <div class="share-buttons">
-    <a class="share-btn share-whatsapp"
-       href="https://wa.me/?text=Olá!%20Estás%20convidado%20para%20o%20aniversário%20do%20Pedro%20🎮%20—%20confere%20aqui%3A%20https%3A%2F%2Fmfcarmo.github.io%2Fconvite-pedro"
+    <a id="whatsapp-share-btn"
+       class="share-btn share-whatsapp"
+       href="#"
        target="_blank" rel="noopener noreferrer">
       💬 WhatsApp
     </a>
@@ -584,6 +585,10 @@
 <script>
   /* ── Countdown ── */
   const eventDate = new Date("Aug 1, 2026 15:00:00").getTime();
+  const MS_PER_DAY  = 1000 * 60 * 60 * 24;
+  const MS_PER_HOUR = 1000 * 60 * 60;
+  const MS_PER_MIN  = 1000 * 60;
+  const MS_PER_SEC  = 1000;
 
   function updateCountdown() {
     const now  = Date.now();
@@ -594,10 +599,10 @@
       return;
     }
 
-    const d = Math.floor(diff / 864e5);
-    const h = Math.floor((diff % 864e5) / 36e5);
-    const m = Math.floor((diff % 36e5) / 6e4);
-    const s = Math.floor((diff % 6e4) / 1e3);
+    const d = Math.floor(diff / MS_PER_DAY);
+    const h = Math.floor((diff % MS_PER_DAY)  / MS_PER_HOUR);
+    const m = Math.floor((diff % MS_PER_HOUR) / MS_PER_MIN);
+    const s = Math.floor((diff % MS_PER_MIN)  / MS_PER_SEC);
 
     document.getElementById('cd-dias').textContent  = String(d).padStart(2,'0');
     document.getElementById('cd-horas').textContent = String(h).padStart(2,'0');
@@ -630,7 +635,14 @@
     launchConfetti();
   }
 
-  /* ── Copy link ── */
+  /* ── Share button ── */
+  function initShareButton() {
+    const text = `Olá! Estás convidado para o aniversário do Pedro 🎮 — confere aqui: ${window.location.href}`;
+    const shareBtn = document.getElementById('whatsapp-share-btn');
+    shareBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    shareBtn.textContent = '💬 WhatsApp';
+  }
+  initShareButton();
   function copiarLink() {
     const link = window.location.href;
     navigator.clipboard.writeText(link).then(() => {
