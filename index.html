@@ -430,6 +430,52 @@
     to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
   }
 
+  /* ── MAP SECTION ── */
+  .map-section {
+    background: linear-gradient(180deg, #1a3d8a 0%, #2e5fbb 100%);
+  }
+
+  .map-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.25), 0 14px 30px rgba(0,0,0,0.3);
+  }
+
+  .map-wrapper iframe {
+    display: block;
+  }
+
+  .map-address {
+    margin-top: 18px;
+    font-size: 1rem;
+    opacity: 0.9;
+    text-align: center;
+  }
+
+  .btn-directions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    background: var(--mario-yellow);
+    color: #1a1a2e;
+    box-shadow: 0 6px 0 #b38900;
+    margin-top: 24px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-directions:hover { box-shadow: 0 8px 0 #b38900; transform: translateY(-2px); }
+  .btn-directions:active { transform: translateY(2px); }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 480px) {
     .count-box { padding: 10px 12px; min-width: 58px; }
@@ -499,9 +545,39 @@
     <div class="card">
       <span class="card-icon">📍</span>
       <div class="card-label">Local</div>
-      <div class="card-value">[Colocar morada aqui]</div>
+      <div class="card-value">Rua de Vale Figueira, 27<br>Sobreda, Almada</div>
     </div>
   </div>
+</section>
+
+<div class="ground"></div>
+
+<!-- ══════════ MAP ══════════ -->
+<section class="section map-section" id="local">
+  <h2 class="section-title">📍 Mapa do Local</h2>
+
+  <div class="map-wrapper">
+    <iframe
+      src="https://www.google.com/maps/embed/v1/place?q=Rua+de+Vale+Figueira,+27,+Sobreda,+Almada&zoom=17&key=AIzaSyDDKhiSbz1reb4rMv4gAUZLyd4FByWQjgs"
+      width="100%"
+      height="300"
+      frameborder="0"
+      style="border:0"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <p class="map-address">📍 Rua de Vale Figueira, 27 — Sobreda, Almada</p>
+
+  <a
+    class="btn-directions"
+    href="https://www.google.com/maps/dir/?api=1&destination=Rua+de+Vale+Figueira,+27,+Sobreda,+Almada"
+    target="_blank"
+    rel="noopener noreferrer">
+    🗺️ Ver Direções
+  </a>
 </section>
 
 <div class="ground"></div>
